@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: employee-directory-deployment
+  namespace: employee-directory
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: employee-directory
+
+  template:
+    metadata:
+      labels:
+        app: employee-directory
+
+    spec:
+      containers:
+      - name: employee-directory
+
+        image: employee-directory:v1
+
+        imagePullPolicy: Never
+
+        ports:
+        - containerPort: 80
